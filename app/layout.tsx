@@ -32,6 +32,11 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: `${site.name} — Portfolio`,
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
   authors: [{ name: site.name, url: site.links.github }],
   creator: site.name,
   keywords: [
