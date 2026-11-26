@@ -1,78 +1,75 @@
-export interface SkillItem {
-  name: string
-  level?: "proficient" | "intermediate"
-}
-
 export interface SkillCategory {
   title: string
-  skills: SkillItem[]
+  /** Short explanation of where this category shows up in the work. */
+  note: string
+  skills: string[]
 }
 
+/**
+ * Only technologies that appear in the projects, experience, or resume.
+ * No proficiency percentages — the work is the evidence.
+ */
 export const skillCategories: SkillCategory[] = [
   {
     title: "Languages",
+    note: "Application code, data access, and scripting.",
+    skills: ["JavaScript (ES6+)", "TypeScript", "Python", "SQL"],
+  },
+  {
+    title: "Frontend",
+    note: "Product interfaces and dashboard surfaces.",
     skills: [
-      { name: "TypeScript", level: "proficient" },
-      { name: "JavaScript (ES6+)", level: "proficient" },
-      { name: "Python", level: "intermediate" },
-      { name: "HTML5" },
-      { name: "CSS3" },
+      "React.js",
+      "Next.js",
+      "Tailwind CSS",
+      "Material UI",
+      "TanStack Query",
+      "Redux Toolkit",
+      "Zustand",
     ],
   },
   {
-    title: "Frontend Architecture",
+    title: "Backend",
+    note: "APIs, auth boundaries, and request validation.",
+    skills: ["Node.js", "Express.js", "REST APIs", "JWT & RBAC", "Zod"],
+  },
+  {
+    title: "Databases",
+    note: "Relational modelling, caching, and geospatial data.",
+    skills: ["PostgreSQL", "MongoDB", "Redis", "PostGIS"],
+  },
+  {
+    title: "ORM",
+    note: "Typed data access and schema management.",
+    skills: ["Prisma", "Mongoose"],
+  },
+  {
+    title: "DevOps & Infrastructure",
+    note: "Packaging, deployment, and Linux operations.",
     skills: [
-      { name: "React.js", level: "proficient" },
-      { name: "Next.js", level: "proficient" },
-      { name: "Tailwind CSS" },
-      { name: "Material UI (MUI)" },
-      { name: "TanStack Query" },
-      { name: "Redux Toolkit" },
-      { name: "Zustand" },
+      "Docker",
+      "Linux",
+      "Git",
+      "GitHub Actions",
+      "CI/CD",
+      "PM2",
+      "Tailscale",
+      "Vercel",
+      "Render",
+      "AWS S3",
     ],
   },
   {
-    title: "Backend Engineering",
+    title: "AI Engineering",
+    note: "Retrieval, streaming, and model-backed product features.",
     skills: [
-      { name: "Node.js", level: "proficient" },
-      { name: "Express.js", level: "proficient" },
-      { name: "RESTful APIs" },
-      { name: "JWT & RBAC" },
-      { name: "Prisma ORM" },
-      { name: "Mongoose" },
-      { name: "Zod Validation" },
-      { name: "Redis" },
-    ],
-  },
-  {
-    title: "Databases & Storage",
-    skills: [
-      { name: "PostgreSQL", level: "proficient" },
-      { name: "MongoDB" },
-      { name: "PostGIS" },
-      { name: "Amazon S3" },
-    ],
-  },
-  {
-    title: "DevOps, Cloud & Tools",
-    skills: [
-      { name: "Linux/Unix" },
-      { name: "PM2" },
-      { name: "Docker & Compose" },
-      { name: "Git & GitHub Actions" },
-      { name: "CI/CD" },
-      { name: "Vercel & Render" },
-      { name: "Tailscale" },
-    ],
-  },
-  {
-    title: "Artificial Intelligence",
-    skills: [
-      { name: "LLM API Integration", level: "proficient" },
-      { name: "RAG Pipelines", level: "proficient" },
-      { name: "Vector Embeddings" },
-      { name: "Semantic Search" },
-      { name: "Server-Sent Events (SSE)" },
+      "LLM APIs",
+      "RAG",
+      "Embeddings",
+      "Vector search",
+      "Semantic retrieval",
+      "Tool calling",
+      "Server-Sent Events",
     ],
   },
 ]

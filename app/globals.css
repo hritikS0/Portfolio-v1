@@ -2,34 +2,49 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Raw palette. Redefined under .dark, so every Tailwind utility that maps to a
-   token below follows the theme automatically — no dark: variant needed for
-   colors, only for the rare case where the *relationship* changes. */
+/* ---------------------------------------------------------------------------
+   Palette
+   Dark is the default identity. Light is a fully supported alternative, not a
+   fallback. Every utility below follows these tokens, so components never need
+   a `dark:` variant just to change a colour.
+   --------------------------------------------------------------------------- */
 :root {
-  --bg: #FAFAF9;
-  --surface: #FFFFFF;
-  --fg: #1C1B1A;
-  --muted: #6B6866;
-  --line: #E7E5E3;
-  --accent: #B4552D;
+  --bg: #f7f5f1;
+  --surface: #ffffff;
+  --surface-2: #efebe4;
+  --fg: #1a1918;
+  --muted: #5f5b56;
+  --subtle: #6b6660;
+  --line: #ded7cc;
+  --line-strong: #c7bdb0;
+  --accent: #a34a26;
+  --accent-fg: #fff9f4;
 }
 
 .dark {
-  --bg: #0C0C0C;
-  --surface: #141312;
-  --fg: #EDEBE8;
-  --muted: #8F8C88;
-  --line: #232220;
-  --accent: #D97A4E;
+  --bg: #0b0b0a;
+  --surface: #121211;
+  --surface-2: #181715;
+  --fg: #f1eee9;
+  --muted: #a09a92;
+  --subtle: #8f8981;
+  --line: #242320;
+  --line-strong: #37342f;
+  --accent: #e07a4f;
+  --accent-fg: #0b0b0a;
 }
 
 @theme inline {
   --color-background: var(--bg);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-foreground: var(--fg);
   --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -39,6 +54,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Anchored sections land below the fixed header instead of underneath it. */
+    scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -46,14 +63,25 @@
     background-color: var(--bg);
     color: var(--fg);
     font-family: var(--font-geist-sans);
-    line-height: 1.7;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
     background-color: var(--accent);
-    color: var(--bg);
+    color: var(--accent-fg);
   }
 
   :focus-visible {
@@ -71,7 +99,7 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--line);
+    background: var(--line-strong);
     border: 3px solid var(--bg);
     border-radius: 999px;
   }
@@ -82,16 +110,31 @@
 }
 
 @layer components {
-  /* Display type. Instrument Serif ships one weight, so emphasis comes from
-     size and leading rather than boldness. */
+  /* Single content width for the whole site. Sections opt into narrower prose
+     inside this shell rather than inventing their own max-widths. */
+  .shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 72rem;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Display type. Instrument Serif ships one weight, so hierarchy comes from
+     size, leading, and spacing rather than boldness. */
   .display {
     font-family: var(--font-instrument-serif), Georgia, serif;
     font-weight: 400;
-    letter-spacing: -0.015em;
-    line-height: 1.08;
+    letter-spacing: -0.018em;
+    line-height: 1.05;
   }
 
-  /* Metadata only: dates, years, tech names, section eyebrows. */
+  /* Metadata only: dates, categories, section eyebrows, stack labels. */
   .meta {
     font-family: var(--font-geist-mono), ui-monospace, monospace;
     font-size: 0.6875rem;
@@ -100,8 +143,8 @@
     text-transform: uppercase;
   }
 
-  /* Inline links inside prose. Underline sits off the baseline so descenders
-     stay legible. */
+  /* Inline links inside prose. The underline sits off the baseline so
+     descenders stay legible. */
   .link {
     color: var(--accent);
     text-decoration: underline;
@@ -113,6 +156,16 @@
 
   .link:hover {
     text-decoration-color: var(--accent);
+  }
+
+  /* A quiet, consistent surface for code-like details and project metadata. */
+  .panel {
+    border: 1px solid var(--line);
+    background-color: var(--surface);
+  }
+
+  .hairline {
+    border-color: var(--line);
   }
 }
 
@@ -137,20 +190,17 @@
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  /* Kill the default crossfade — the clip-path does all the work, and letting
-     both run makes the wipe look muddy. */
   animation: none;
   mix-blend-mode: normal;
 }
 
-/* Old theme sits still underneath while the new one is cut in over it. */
 ::view-transition-old(root) {
   z-index: 0;
 }
 
 ::view-transition-new(root) {
   z-index: 1;
-  animation: theme-reveal 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: theme-reveal 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes theme-reveal {
@@ -172,10 +222,57 @@
 @supports not (view-transition-name: none) {
   html.theme-switching * {
     transition:
-      background-color 380ms ease,
-      border-color 380ms ease,
-      color 380ms ease,
-      text-decoration-color 380ms ease !important;
+      background-color 360ms ease,
+      border-color 360ms ease,
+      color 360ms ease,
+      text-decoration-color 360ms ease !important;
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Print
+   The /resume page is the print surface. Chrome, Safari, and Firefox all get a
+   clean black-on-white document with no navigation or motion.
+   --------------------------------------------------------------------------- */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  body {
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  a {
+    color: #111 !important;
+    text-decoration: none !important;
+  }
+
+  .print-container {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+
+  .print-compact {
+    font-size: 9.5pt;
+    line-height: 1.4;
+  }
+}

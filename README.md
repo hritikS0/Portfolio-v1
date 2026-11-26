@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hritik Sharma — Portfolio
 
-## Getting Started
+A minimal, editorial portfolio for a full-stack engineer. Built with Next.js,
+React, TypeScript, and Tailwind CSS. Dark by default, with a light theme
+available from the header toggle.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router)
+- React 19 + TypeScript
+- Tailwind CSS v4
+- Motion for small entrance transitions
+- Geist Sans / Geist Mono + Instrument Serif
+- Vercel Analytics
+
+No component library and no UI framework — the design system lives in
+`app/globals.css` and a small set of reusable components.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build and verify
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+npm start
+```
 
-## Learn More
+## Content
 
-To learn more about Next.js, take a look at the following resources:
+Content is data-driven so the site stays maintainable:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| File | What it controls |
+| --- | --- |
+| `src/data/site.ts` | Name, role, location, email, availability, social links, resume paths |
+| `src/data/projects.ts` | Project case studies, system maps, decisions, challenges, outcomes, links |
+| `src/data/experience.ts` | Roles, projects inside each role, education, certifications |
+| `src/data/skills.ts` | Technical stack categories |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Update the data files rather than hard-coding copy in components.
 
-## Deploy on Vercel
+### Accuracy rule
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Experience and project copy is limited to documented work. Do not add
+employment dates, metrics, technologies, or responsibilities that are not
+verified. The resume is the source of truth for experience.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Routes
+
+- `/` — hero, selected work, experience, stack, about, contact
+- `/projects/[slug]` — project case study with a text-based system map
+- `/resume` — print-friendly resume (Print → Save as PDF)
+- `/sitemap.xml`, `/robots.txt`, `/opengraph-image` — generated metadata
+
+## Resume
+
+The downloadable resume lives at `public/resume-hritik-2026.pdf`. The
+`/resume` route renders the same content as a clean, print-ready document.
+Replace the PDF when a newer version is available.
+
+## Notes
+
+- The home lab video is served as a compressed MP4 with a poster; it is loaded
+  on demand rather than autoplayed.
+- Theme preference is stored in `localStorage`; dark is the default.
+- The site respects `prefers-reduced-motion`.

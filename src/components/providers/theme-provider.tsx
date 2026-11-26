@@ -1,7 +1,6 @@
 "use client"
 
 import { createContext, useCallback, useContext, useSyncExternalStore } from "react"
-import { playSnap } from "@/src/lib/snap"
 
 export type Theme = "light" | "dark"
 
@@ -12,20 +11,23 @@ const STORAGE_KEY = "theme"
  * dark-mode visitor never sees a flash of the wrong theme. Kept as a string
  * because it has to be inlined into the document head, not hydrated.
  *
- * Light is the default when nothing is stored — the OS preference is
- * deliberately not consulted, so first-time visitors always land on the light
- * design. Swap in a matchMedia check here if you'd rather follow the system.
+ * Dark is the default identity when nothing is stored — the OS preference is
+ * deliberately not consulted, so first-time visitors always land on the dark
+ * design. The light theme remains available from the toggle.
  */
 export const themeScript = `
 (function() {
   try {
     var stored = localStorage.getItem("${STORAGE_KEY}");
-    if (stored === "dark") {
+    if (stored === "light") {
+      document.documentElement.classList.remove("dark");
+      document.documentElement.style.colorScheme = "light";
+    } else {
       document.documentElement.classList.add("dark");
       document.documentElement.style.colorScheme = "dark";
-    } else {
-      document.documentElement.style.colorScheme = "light";
     }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', stored === 'light' ? '#f7f5f1' : '#0b0b0a');
   } catch (e) {}
 })();
 `
@@ -51,7 +53,7 @@ function getSnapshot(): Theme {
 // The server can't know the visitor's stored preference. React renders this
 // during hydration to match the HTML, then re-renders if the real value differs.
 function getServerSnapshot(): Theme {
-  return "light"
+  return "dark"
 }
 
 /** Not in TS's DOM lib across all versions we build against. */
@@ -67,6 +69,9 @@ function applyTheme(next: Theme) {
   // Mutating the class notifies the MutationObserver, which re-renders React.
   root.classList.toggle("dark", next === "dark")
   root.style.colorScheme = next
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", next === "dark" ? "#0b0b0a" : "#f7f5f1")
 
   try {
     localStorage.setItem(STORAGE_KEY, next)
@@ -89,8 +94,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const toggleTheme = useCallback((origin?: Origin) => {
     const root = document.documentElement
     const next: Theme = root.classList.contains("dark") ? "light" : "dark"
-
-    playSnap()
 
     const doc = document as ViewTransitionDocument
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches

@@ -5,15 +5,31 @@ type SectionHeaderProps = {
   eyebrow: string
   title: string
   subtitle?: string
+  /** Ties the section to its heading for assistive technology. */
+  id?: string
+  className?: string
 }
 
-export function SectionHeader({ eyebrow, title, subtitle }: SectionHeaderProps) {
+export function SectionHeader({
+  eyebrow,
+  title,
+  subtitle,
+  id,
+  className,
+}: SectionHeaderProps) {
   return (
-    <Reveal className="mb-12">
-      <p className="meta text-muted">{eyebrow}</p>
-      <h2 className="display mt-3 text-3xl sm:text-4xl">{title}</h2>
+    <Reveal className={className}>
+      <div className="flex items-center gap-3">
+        <span className="meta text-accent">{eyebrow}</span>
+        <span aria-hidden="true" className="h-px flex-1 bg-line" />
+      </div>
+      <h2 id={id} className="display mt-5 text-[clamp(2rem,4vw,3rem)]">
+        {title}
+      </h2>
       {subtitle && (
-        <p className="mt-3 max-w-md text-[0.9375rem] text-muted">{subtitle}</p>
+        <p className="mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-muted">
+          {subtitle}
+        </p>
       )}
     </Reveal>
   )
